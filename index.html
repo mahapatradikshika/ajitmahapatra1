@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ajit Kumar Mahapatra | Official Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0d47a1; /* Deep, official blue */
+            --secondary-color: #1565c0; /* Slightly lighter blue for accents */
+            --text-color: #333333;
+            --bg-color: #f8f9fa;
+            --card-bg-color: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            background-color: var(--card-bg-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 500;
+            padding: 10px 15px;
+            border-radius: 6px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+        
+        /* --- Section Styling --- */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* --- Hero/Intro Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            background-color: var(--card-bg-color);
+        }
+        .hero-img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--card-bg-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .hero-text h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+
+        /* --- About Me Section --- */
+        #about .container {
+            text-align: center;
+        }
+        #about p {
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        .cv-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 20px;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .cv-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- Achievements & Experience (Timeline) --- */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--secondary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            border: 4px solid var(--secondary-color);
+            top: 25px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .timeline-item.left {
+            left: 0;
+        }
+        .timeline-item.right {
+            left: 50%;
+        }
+        .timeline-item.left::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 30px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid white;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent white;
+        }
+        .timeline-item.right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 30px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid white;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent white transparent transparent;
+        }
+        .timeline-item.right::after {
+            left: -10px;
+        }
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+        .timeline-photo {
+            position: absolute;
+            top: 10px; /* Align with timeline-item padding */
+            width: 310px; /* Freely adjust this value */
+            height: 200px; /* Freely adjust this value */
+            border-radius: 8px; /* Match shape of content box */
+            background-color: #eee;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .timeline-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .timeline-item.left .timeline-photo {
+            left: 100%;
+            margin-left: 50px; /* Reduced margin for a cleaner look */
+        }
+        .timeline-item.right .timeline-photo {
+            right: 100%;
+            margin-right: 50px; /* Reduced margin for a cleaner look */
+        }
+        .timeline-content h3 { color: var(--primary-color); }
+        .timeline-content h4 { font-weight: 500; color: #555; margin: 5px 0; }
+        .timeline-content p { font-size: 0.95rem; }
+
+        /* --- Gallery Section --- */
+        .slideshow-container {
+            max-width: 900px;
+            position: relative;
+            margin: auto;
+            height: 500px; /* Adjust as needed */
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            animation: fade 20s infinite; /* 5 images * 4s each */
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .slide:nth-child(1) { animation-delay: 0s; }
+        .slide:nth-child(2) { animation-delay: 4s; }
+		.slide:nth-child(3) { animation-delay: 8s; }
+        .slide:nth-child(4) { animation-delay: 12s; }
+		.slide:nth-child(5) { animation-delay: 16s; }
+
+        @keyframes fade {
+            0% { opacity: 0; }
+            5% { opacity: 1; }
+            20% { opacity: 1; }
+            25% { opacity: 0; }
+            100% { opacity: 0; }
+        }
+
+
+        /* --- Contact Section --- */
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .contact-content p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-info-item:hover {
+            color: var(--secondary-color);
+        }
+        .contact-info-item svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--secondary-color);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background-color: var(--card-bg-color);
+            color: #6c757d;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .nav-links { gap: 0; }
+            .nav-links a { padding: 8px 10px; font-size: 0.9rem; }
+            .hero { flex-direction: column; text-align: center; }
+            .hero-img { width: 200px; height: 200px; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-text .subtitle { font-size: 1.2rem; }
+            
+            .timeline::after { left: 15px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 10px; }
+            .timeline-item.left::after, .timeline-item.right::after { left: 5px; }
+            .timeline-item.left, .timeline-item.right { left: 0%; }
+            .timeline-item.left::before, .timeline-item.right::before {
+                left: 40px;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+            .timeline-photo {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#intro">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Intro Section -->
+        <section id="intro" class="section hero">
+            <div class="container hero">
+                <!-- IMPORTANT: Replace this placeholder image URL with the actual photo's URL -->
+                <img src="profile_pic.jpeg" alt="Dr. Ajit Kumar Mahapatra" class="hero-img">
+                <div class="hero-text">
+                    <h1>Dr. Ajit Kumar Mahapatra</h1>
+                    <p class="subtitle">Chairperson, Child Welfare Committee, Puri District</p>
+                    <p>A distinguished public servant with a profound academic background and a career dedicated to research, education, and social welfare.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <!-- IMPORTANT: Fill this section with a detailed biography. -->
+                <p>I am a Child Rights Advocate, Policy Strategist, and Child Protection Specialist with over two decades of dedicated work to transform the lives of vulnerable children. Recognized as the Winner of the Plan India Impact Award 2024 (Best CWC Category) and First Runner-Up in 2025 (Best Last Mile Champion for Girls’ Rights), I have also earned international appreciation from the Secretary General of the Global Alliance for a Sustainable Planet. My leadership reflects a relentless commitment to building stronger child protection systems, influencing policy, and driving sustainable, last-mile solutions that safeguard every child’s right to safety, education, and dignity.</p>
+                <p>My work is centered on strengthening child protection systems, shaping policy frameworks, and empowering stakeholders through capacity building and evidence-based advocacy. I strive to integrate research, legislation, and grassroots engagement into actionable strategies that create inclusive and resilient protection mechanisms. Currently, I am authoring two books; one on Street Children and another on Child Trafficking; to inspire dialogue, policy innovation, and systemic change. My vision is to collaborate with governments, commissions, and international networks to build child-friendly communities where no child is left behind.</p>
+                <!-- CV Button -->
+                <a href="#" class="cv-button" target="_blank">View My CV</a>
+            </div>
+        </section>
+        
+        <!-- Achievements Section -->
+        <section id="achievements" class="section">
+            <div class="container">
+                <h2 class="section-title">Key Achievements</h2>
+                <!-- IMPORTANT: Use the timeline structure to list major achievements or awards. -->
+                <div class="timeline">
+                    <!-- Example Achievement Item. Copy this block to add more. -->
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h3>Significant Award or Recognition</h3>
+                            <h4>First Runner-Up, Plan India Impact Awards (2025) – Best Last Mile Champion for Girls’ Rights.</h4>
+                            <p>Winner, Plan India Best Child Welfare Committee (2024) – Led CWC Puri to national recognition.
+</p>
+                        </div>
+                        <!-- Photo container for the achievement -->
+                        <div class="timeline-photo">
+                            <img src="impact_award_2.jpeg" alt="Award Ceremony">
+                        </div>
+                    </div>
+                    <!-- Example Achievement Item -->
+                    <div class="timeline-item right">
+                        <div class="timeline-content">
+                            <h3>Major Project or Initiative Led</h3>
+                            <h4> Chief Consultant to Rural Urban Socio-Cultural Hub (RUSH) | 2009-2021</h4>
+                            <p>I was responsible for program planning, implementation, and advocacy for child rights. My work during this period focused on building institutional linkages, promoting community participation, and ensuring sustainable protection models for children in need.</p>
+                        </div>
+                        <!-- Photo container for the achievement -->
+                        <div class="timeline-photo">
+                            <img src="impact_award_3.jpeg" alt="Project Initiative">
+                        </div>
+                    </div>
+                    <!-- Add more timeline items here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <div class="container">
+                <h2 class="section-title">Professional Experience</h2>
+                <!-- IMPORTANT: List professional roles using the timeline structure. Start with the most recent. -->
+                <div class="timeline">
+                    <!-- Current Position -->
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h3>Chairperson, Child Welfare Committee</h3>
+                            <h4>Government of Odisha | Puri District</h4>
+                            <h5>Present</h5>
+                            <p>Chairperson, Child Welfare Committee (CWC), Puri District (2019 – Present)</p>
+                        </div>
+                    </div>
+                    <!-- Previous Position. Copy this block to add more. -->
+                    <div class="timeline-item right">
+                        <div class="timeline-content">
+                            <h3>Previous Role Title</h3>
+                            <h4>Name of Organization | Location</h4>
+                            <h5>2021 - 2023</h5>
+                            <p>Chairperson, RUSH Open Shelter, Puri & Chief Consultant, Childline India Foundation, Puri (24 January 2021 – 28 February 2023)</p>
+							<p>Oversaw operations of the Open Shelter for children in need of care and protection while continuing as Chief Consultant for Childline, Puri.</p>
+                        </div>
+                    </div>
+                    
+					<div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h3>Previous Role Title</h3>
+                            <h4>Name of Organization | Location</h4>
+                            <h5>2009 - 2023</h5>
+                            <p>Chief Consultant, Rural Urban Socio-Cultural Hub (RUSH) & Childline India Foundation, Puri (01 April 2009 – 23 January 2021)</p>
+							<p>Led program design, implementation, and monitoring for child rights and protection interventions in Puri District, Odisha.</p>
+                        </div>
+					</div>
+					
+					<div class="timeline-item right">
+                        <div class="timeline-content">
+                            <h3>Previous Role Title</h3>
+                            <h4>Name of Organization | Location</h4>
+                            <h5>2002 - 2009</h5>
+                            <p>Director, Geo Sea, Berhampur, Ganjam (02 August 1997 – 31 December 2001)</p>
+							<p>Managed and supervised several Child Labour Schools under the National Child Labour Project (NCLP) for Ganjam District, Odisha.
+</p>
+						</div>
+					</div>
+<!-- Add more timelin
+					<div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h3>Previous Role Title</h3>
+                            <h4>Name of Organization | Location</h4>
+                            <h5>2009 - 2023</h5>
+                            <p>Chief Consultant, Rural Urban Socio-Cultural Hub (RUSH) & Childline India Foundation, Puri (01 April 2009 – 23 January 2021)</p>
+							<p>Led program design, implementation, and monitoring for child rights and protection interventions in Puri District, Odisha.</p>e items here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section">
+            <div class="container">
+                <h2 class="section-title">Education</h2>
+                <!-- IMPORTANT: List educational qualifications from highest to lowest. -->
+                <div class="timeline">
+                    <!-- Ph.D. -->
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h3>Ph.D. in Geology</h3>
+                            <h4>University of Delhi, Delhi</h4>
+                            <p> Micropalentology</p>
+                        </div>
+                    </div>
+                    <!-- M.Phil. -->
+                    <div class="timeline-item right">
+                        <div class="timeline-content">
+                            <h3>M.Phil. in Science</h3>
+                            <h4>University of Delhi, Delhi</h4>
+                            <p>Micropalentology</p>
+                        </div>
+                    </div>
+                    <!-- M.Sc. -->
+                    <div class="timeline-item left">
+                        <div class="timeline-content">
+                            <h3>M.Sc. in Science</h3>
+                            <h4>Khalikot College, Berhampur University, Odisha</h4>
+                            <p>Geology</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <h2 class="section-title">Gallery</h2>
+                <div class="slideshow-container">
+                    <!-- IMPORTANT: Replace placeholder image URLs with actual photos. Recommended size: 900x600 -->
+                    <div class="slide">
+                        <img src="impact_award_1.jpeg" alt="Gallery image 1">
+                    </div>
+					<div class="slide">
+                        <img src="impact_award_2.jpeg" alt="Gallery image 2">
+                    </div>
+					<div class="slide">
+                        <img src="orientation_programme.jpeg" alt="Gallery image 3">
+                    </div>
+					<div class="slide">
+                        <img src="SJPU.jpeg" alt="Gallery image 4">
+                    </div>
+					<div class="slide">
+                        <img src="CHILDREN.jpeg" alt="Gallery image 5">
+                    </div>
+					<div class="slide">
+                        <img src="cwc_office.jpeg" alt="Gallery image 5"><!-- Add more slides if needed, but remember to adjust CSS animation duration and delays -->
+                    </div>
+					<div class="slide">
+                        <img src="cwc_prize.jpeg" alt="Gallery image 2">
+                    </div>
+					<div class="slide">
+                        <img src="cwc_cycle.jpeg" alt="Gallery image 2">
+					</div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">Contact Information</h2>
+                <div class="contact-content">
+                    <p>For official inquiries, appointments, or correspondence, please use the contact details provided below.</p>
+                    <div class="contact-info">
+                        <!-- IMPORTANT: Fill in the contact details -->
+                        <a href="mailto:official.email@gov.in" class="contact-info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+                            <span>iamajitkumar1962@gmail.com</span>
+                        </a>
+                        <div class="contact-info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <span>Child Welfare Committee,
+Utkal Balashram Premises,
+Narendra Kona,
+At/Po/Dist. Puri - 752001,
+Odisha</span>
+                        </div>
+                        <a href="tel:+910000000000" class="contact-info-item">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            <span>+91 9437060805</span>
+                        </a>
+                         <a href="https://www.linkedin.com/in/ajit-kumar-mahapatra-78430b26/" class="contact-info-item" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4s1.39.63 1.39 1.4v4.93h2.8Z M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68Zm-1.39 1.3h2.79v8.37H5.49V9.86Z"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="#" class="contact-info-item" target="_blank">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3v9h4v-9Z"/></svg>
+                            <span>Facebook</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Dr. Ajit Kumar Mahapatra. All Rights Reserved. | Designed for informational purposes.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
